@@ -20,6 +20,8 @@ included. Unsupported or dynamic members are omitted.
 
 ## Installation
 
+Kindof requires Python 3.11 or later and has no runtime dependencies.
+
 ```shell
 python -m pip install kindof
 ```
@@ -49,6 +51,22 @@ assert result.schema["properties"]["name"] == {"type": "string"}
 
 See [the API guide](docs/api.md) for the complete result model and schema
 mapping, and [the examples](docs/examples.md) for more usage patterns.
+
+## Development
+
+Use Python 3.14 with Evok 0.8.0 and Evok Build 0.2.0 for the Wispsy Development Profile.
+The `native` dependency group pins Peaches 0.7.0.
+
+```shell
+ev install --group native --group test
+ev exec peaches test tests --backend native
+ev build
+```
+
+The native Linux CI job replays the committed lock, compares test outcomes and
+identities with the reference runner, and installs the wheel and source
+distribution in separate environments. Independent CI uses pytest, Ruff, and mypy
+and exercises the Python 3.11 runtime floor. See [changes for the next release](CHANGELOG.md).
 
 ## Releasing
 

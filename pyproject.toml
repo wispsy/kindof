@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["evok-build==0.2.0"]
+build-backend = "evok_build.backend"
 
 [project]
 name = "kindof"
 version = "0.1.0"
 description = "Typed, JSON-compatible object inspection for Python."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [{name = "wispsy"}]
@@ -16,23 +16,48 @@ classifiers = [
   "Development Status :: 3 - Alpha",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Typing :: Typed",
 ]
 
-[tool.setuptools.packages.find]
-include = ["kindof*"]
+[tool.evok-build]
+module-root = ""
+source-include = ["tests/**", "docs/**", "scripts/**", "CHANGELOG.md"]
+
+[tool.evok.workspace]
+members = []
+
+[dependency-groups]
+native = ["peaches==0.7.0"]
+test = ["pytest"]
+
+[tool.peaches]
+source-roots = ["kindof", "tests"]
+target-version = "3.11"
+
+[tool.peaches.verify]
+lint = "wispsy-core-v1"
+tests = {backend = "native", timeout = 120}
+coverage = {source = "kindof"}
 
 [tool.pytest.ini_options]
 addopts = "-q"
 testpaths = ["tests"]
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py311"
 line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/test_inspection.py" = ["UP007", "UP037", "UP045"] # Legacy annotation fixtures
+
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true

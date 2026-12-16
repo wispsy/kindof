@@ -9,8 +9,6 @@ import typing
 from dataclasses import dataclass, field
 from typing import Any
 
-_UNION_TYPE = getattr(types, "UnionType", None)
-
 
 def _type_name(value: Any) -> str:
     if value is Any:
@@ -18,9 +16,7 @@ def _type_name(value: Any) -> str:
     if isinstance(value, str):
         return value
     origin = typing.get_origin(value)
-    if origin is typing.Union or (
-        _UNION_TYPE is not None and origin is _UNION_TYPE
-    ):
+    if origin in (typing.Union, types.UnionType):
         return " | ".join(_type_name(item) for item in typing.get_args(value))
     if origin is not None:
         name = getattr(origin, "__name__", str(origin))
@@ -122,10 +118,8 @@ def _schema_for(annotation: Any) -> dict[str, Any]:
     args = typing.get_args(annotation)
     if annotation is Any:
         return {}
-    if origin is typing.Union or (
-        _UNION_TYPE is not None and origin is _UNION_TYPE
-    ):
-        non_none = [item for item in args if item is not type(None)]
+    if origin in (typing.Union, types.UnionType):
+        non_none = [item for item in args if item is not types.NoneType]
         if len(non_none) != len(args):
             return _schema_for(non_none[0]) if len(non_none) == 1 else {
                 "anyOf": [_schema_for(item) for item in non_none]

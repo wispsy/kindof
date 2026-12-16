@@ -1,0 +1,16 @@
+name: Native toolchain
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    uses: wispsy/.github/.github/workflows/development-profile-v1.yml@1a6941c0676063d32405e0616d4baf0abba9a9c8
+    with:
+      python-version: '3.14'
+      toolchain: current
