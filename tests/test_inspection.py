@@ -1,4 +1,5 @@
 import json
+from inspect import signature
 from typing import Any, Optional, Union
 
 from kindof import inspect
@@ -32,6 +33,7 @@ class Complex:
     mapping: dict[str, int]
     maybe: Optional[str]
     choice: Union[int, str]
+    modern: int | str | None
     unknown: Any
 
     @classmethod
@@ -50,10 +52,8 @@ def test_inspect_collects_fields_methods_and_inheritance() -> None:
     assert result.type.endswith(".User")
     assert set(result.fields) >= {"name", "age", "inherited", "display_name"}
     assert set(result.methods) >= {"greet", "inherited_method"}
-    assert (
-        result.signatures["greet"]
-        == "(self, punctuation: Optional[str] = None) -> str"
-    )
+    assert result.signatures["greet"] == str(signature(User.greet))
+    assert result.methods["greet"].annotations["punctuation"] == "str | NoneType"
     assert result.fields["display_name"].kind == "property"
     assert result.annotations["name"] == "str"
     assert result.fields["name"].required is False
@@ -90,6 +90,8 @@ def test_schema_handles_recursive_containers_unions_and_any() -> None:
     assert schema["properties"]["choice"] == {
         "anyOf": [{"type": "integer"}, {"type": "string"}]
     }
+    assert schema["properties"]["modern"] == schema["properties"]["choice"]
+    assert inspect(Complex).annotations["modern"] == "int | str | NoneType"
     assert schema["properties"]["unknown"] == {}
     assert set(schema["required"]) >= {
         "text",
