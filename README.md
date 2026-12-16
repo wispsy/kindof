@@ -1,15 +1,17 @@
-# kindof
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/wispsy/kindof/main/docs/assets/kindof-avatar.png" width="75" alt="" /></td>
+    <td>
+      <h1>kindof</h1>
+      <a href="https://pypi.org/project/kindof/"><img src="https://img.shields.io/pypi/v/kindof" alt="PyPI" /></a>
+      <a href="https://pypi.org/project/kindof/"><img src="https://img.shields.io/pypi/pyversions/kindof" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
 `kindof` provides a small, typed API for describing Python objects at runtime.
 It is useful when an application needs stable metadata or a JSON-compatible
 description without serializing an object's values directly.
-
-```python
-from kindof import inspect
-
-description = inspect(instance)
-print(description.schema)
-```
 
 The result exposes `type`, `fields`, `methods`, `signatures`, `annotations`, and
 a recursive JSON-compatible `schema`. Instance fields, class fields,
@@ -22,7 +24,7 @@ included. Unsupported or dynamic members are omitted.
 python -m pip install kindof
 ```
 
-## Quick example
+## Quickstart
 
 ```python
 from kindof import inspect
