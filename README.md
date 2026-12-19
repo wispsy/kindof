@@ -3,8 +3,9 @@
     <td><img src="https://raw.githubusercontent.com/wispsy/kindof/main/docs/assets/kindof-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>kindof</h1>
-      <a href="https://pypi.org/project/kindof/"><img src="https://img.shields.io/pypi/v/kindof" alt="PyPI" /></a>
-      <a href="https://pypi.org/project/kindof/"><img src="https://img.shields.io/pypi/pyversions/kindof" alt="Supported Python versions" /></a>
+      <a href="https://github.com/wispsy/kindof/actions/workflows/native.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/kindof/"><img src="https://img.shields.io/pypi/v/kindof" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="python | 3.11+" /></a>
     </td>
   </tr>
 </table>
@@ -28,6 +29,9 @@ python -m pip install kindof
 
 ## Quickstart
 
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add kindof` followed by `ev install`.
+
 ```python
 from kindof import inspect
 
@@ -49,8 +53,8 @@ assert result.methods["greet"].signature == "(self, punctuation: str = '!') -> s
 assert result.schema["properties"]["name"] == {"type": "string"}
 ```
 
-See [the API guide](docs/api.md) for the complete result model and schema
-mapping, and [the examples](docs/examples.md) for more usage patterns.
+See [the API guide](https://github.com/wispsy/kindof/blob/main/docs/api.md) for the complete result model and schema
+mapping, and [the examples](https://github.com/wispsy/kindof/blob/main/docs/examples.md) for more usage patterns.
 
 ## Development
 
