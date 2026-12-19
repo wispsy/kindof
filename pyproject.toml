@@ -4,7 +4,7 @@ build-backend = "evok_build.backend"
 
 [project]
 name = "kindof"
-version = "0.1.0"
+version = "0.1.1"
 description = "Typed, JSON-compatible object inspection for Python."
 readme = "README.md"
 requires-python = ">=3.11"
